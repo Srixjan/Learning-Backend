@@ -107,12 +107,15 @@ function createUserManager() {
         },
 
         getAllUsers() {
-            return response(true, "Users shown", {...users})
+            return users.map(user => ({...user}))
         },
 
         getActiveUsers() {
-            users = users.filter(item => item.active === true)
-            return response(true, "Showing active users", {...users})
+            return users.filter(item => item.active).map(user => ({ ...user }));
+        },
+
+        getUsersByRoles(role) {
+            return users.filter(item => item.role === role).map(user => ({...user}));
         },
 
         
@@ -160,3 +163,4 @@ console.log(userManager.adduser(user_2))
 // console.log(userManager.getUser(1))
 console.log(userManager.getAllUsers())
 console.log(userManager.getActiveUsers())
+console.log(userManager.getUsersByRoles('teacher'))
