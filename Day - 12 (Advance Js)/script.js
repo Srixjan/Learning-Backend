@@ -118,9 +118,41 @@ function createUserManager() {
             return users.filter(item => item.role === role).map(user => ({...user}));
         },
 
-        
+        searchUsers(query) {
+            if (typeof query !== "string") {
+                return []
+            }
 
-    }
+            const searchTerm = query.trim().toLowerCase();
+            return users.filter(user => {
+                return (
+                    user.name.toLowerCase().includes(searchTerm) ||
+                    user.email.toLowerCase().includes(searchTerm)
+                );
+            }).map(user => ({...user}))
+        },
+
+        getUserStatistics() {
+            const totalUsers = users.length;
+
+            const activeUsers = users.filter(user => user.active).length;
+
+            const inactiveUsers = totalUsers - activeUsers;
+
+            const roleStatistics = users.reduce((result, user) => {
+                result[user.role] = (result[user.role] || 0) + 1;
+                return result;
+            }, {}
+            );
+
+            return {
+                totalUsers,
+                activeUsers,
+                inactiveUsers,
+                roleStatistics
+            };
+        }
+    };
 }
 
 const user = {
