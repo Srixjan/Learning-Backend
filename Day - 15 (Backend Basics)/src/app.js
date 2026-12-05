@@ -7,7 +7,7 @@ app.use(express.json());
 app.get("/health", (req, res) => {
     res.status(200).json({
         success: true,
-        message: "Hello from express server ;)",
+        message: "Hello from expresss server ;)",
         port
     })
 })
