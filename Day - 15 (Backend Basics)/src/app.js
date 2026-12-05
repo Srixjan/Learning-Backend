@@ -4,10 +4,10 @@ const port = process.env.PORT;
 
 app.use(express.json());
 
-app.get("/health", (req, res) => {
+app.get("/api/health", (req, res) => {
     res.status(200).json({
         success: true,
-        message: "Hello from expresss server ;)",
+        message: "Hello from the express server!",
         port
     })
 })
