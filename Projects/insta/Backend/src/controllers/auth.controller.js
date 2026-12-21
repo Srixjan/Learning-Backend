@@ -31,5 +31,37 @@ async function registerController(req, res) {
         {expiresIn: 'id'}
     )
 
-    res.cookie("token", )
+    res.cookie("token", token);
+
+    res.status(201).json({
+        message: "User Registered Successfully!",
+        user: {
+            email: user.email,
+            username: user.username,
+            bio: user.bio,
+            profileImage: user.profileImage,
+            token
+        }
+    })
+}
+
+async function loginController(req, res) {
+    const { username, email, password} = req.body;
+    const user = await userModel.findOne({
+        $or: [
+            {username}, {email}
+        ]
+    })
+
+    if (!user) {
+        return res.status(404).json({
+            message: "Password Invalid"
+        })
+    }
+
+    const token = jwt.sign(
+        { id: user._id },
+        process.env.JWT_SECRET_KEY,
+        {expiresIn: 'Id'}
+    )
 }
